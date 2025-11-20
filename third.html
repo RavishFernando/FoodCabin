@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Desserts & Beverages</title>
+
+<style>
+  body {
+    font-family: 'Georgia', serif;
+    background-color: #f5e9d7;
+    color: #3a2c24;
+    margin: 0;
+    padding: 0;
+  }
+
+  .section {
+    margin: 60px auto;
+    padding: 40px 20px;
+    max-width: 1200px;
+    background: #fff8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    text-align: center; 
+  }
+
+  h1 {
+    font-weight: 900;
+    font-size: 2.4rem;
+    margin-bottom: 15px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    background-color: #f0e0d4;
+    display: inline-block;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  p.description {
+    font-size: 1rem;
+    color: #70543e;
+    max-width: 750px;
+    margin: 10px auto 30px auto;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 25px;
+    margin: 20px auto;
+    justify-content: center; 
+    flex-wrap: wrap;
+  }
+
+  .tabs span {
+    color: #704f33;
+    font-size: 1.1rem;
+    padding: 6px 10px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .tabs span.active, .tabs span:hover {
+    border-bottom: 2px solid #3a2c24;
+    color: #3a2c24;
+    background-color: #f5e0c9;
+  }
+
+  .card-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center; 
+    align-items: center;
+  }
+
+  @keyframes cardFade {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: #f5e9d7;
+    width: 250px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    opacity: 0; 
+    cursor: pointer;
+  }
+
+  .card.visible {
+    animation: cardFade 0.7s ease forwards;
+  }
+
+  .card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+  }
+
+  .card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-bottom: 1px solid #e0d4c1;
+  }
+
+  .card-body {
+    padding: 18px;
+  }
+
+  .card h3 {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #3a2c24;
+  }
+
+  .price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #d77548;
+    margin-bottom: 12px;
+  }
+
+  .order-btn {
+    background: #d77548;
+    color: #fff;
+    padding: 10px;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+  }
+
+  .order-btn:hover {
+    background: #c3633b;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Dessert Section -->
+<div class="section">
+  <h1>Desserts</h1>
+  <p class="description">Enjoy our delicious desserts made with fresh ingredients. Select your favorite category below.</p>
+
+  <div class="tabs" id="dessert-tabs">
+    <span class="active" data-filter="all">All</span>
+    <span data-filter="cake">Cake</span>
+    <span data-filter="icecream">Ice Cream</span>
+    <span data-filter="pudding">Pudding</span>
+    <span data-filter="other">Other</span>
+  </div>
+
+  <div class="card-container" id="dessert-cards"></div>
+</div>
+
+<!-- Beverage Section -->
+<div class="section">
+  <h1>Beverages</h1>
+  <p class="description">Refreshing drinks to energize your day. Choose your preferred beverage category below.</p>
+
+  <div class="tabs" id="beverage-tabs">
+    <span class="active" data-filter="all">All</span>
+    <span data-filter="juice">Juice</span>
+    <span data-filter="coffee">Coffee</span>
+    <span data-filter="tea">Tea</span>
+    <span data-filter="special">Special</span>
+  </div>
+
+  <div class="card-container" id="beverage-cards"></div>
+</div>
+
+<script>
+
+const desserts = [
+  { name: 'Chocolate Cake', price: 'Rs. 400', category: ['all', 'cake'], img: 'https://media.istockphoto.com/id/1370520449/photo/slice-of-chocolate-cake-with-glaze.jpg?s=612x612&w=0&k=20&c=KK-h7w4l0FNA0YMWvkr1X8UrAAB77z0f5tTByBYgReM=' },
+  { name: 'Cheese cake', price: 'Rs. 500', category: ['all', 'cake'], img: 'https://www.marthastewart.com/thmb/m6R1D2iuHvVxM8u7RJz7c-Us8Rg=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/MSL-865202-new-york-cheesecake-hero-horiz-0723-84e3c796119d408581d1ef4d02d801cd.jpg' },
+  { name: 'Ice Cream', price: 'Rs. 400', category: ['all', 'icecream'], img: 'https://funcakes.com/content/uploads/2023/06/Ice-cream-recipe-960x960-c-default.jpg' },
+  { name: 'Watalappan', price: 'Rs. 400', category: ['all', 'pudding'], img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFnysTXd_dqzVbIaDJybb-XutyeWRRzjt2sw&s' },
+  { name: 'Caramel Pudding', price: 'Rs. 300', category: ['all', 'pudding'], img: 'https://dinnerthendessert.com/wp-content/uploads/2023/11/Creme-Caramel-21.jpg' },
+  { name: 'Fruit Salad', price: 'Rs. 150', category: ['all', 'other'], img: 'https://www.hipmamasplace.com/wp-content/uploads/2021/06/199259152_166663622165057_6223652316946896551_n.jpg' },
+  { name: 'Cupcakes', price: 'Rs. 200', category: ['all', 'cake'], img: 'https://www.bhg.com/thmb/iL-5Q6gGjmXkxCKqEovughTLQAo=/3000x0/filters:no_upscale():strip_icc()/how-to-bake-how-to-make-cupcakes-hero-01-12c03f3eff374d569b0565bff7d9e597.jpg' }
+];
+
+const beverages = [
+  { name: 'Orange Juice', price: 'Rs. 200', category: ['all', 'juice'], img: 'https://www.organicfacts.net/wp-content/uploads/orangejuice-1.jpg' },
+  { name: 'Faluda', price: 'Rs. 350', category: ['all', 'special'], img: 'https://www.cookwithkushi.com/wp-content/uploads/2019/06/Indian_royal_falooda_faluda_ice_dessert_drink.jpg' },
+  { name: 'Milkshake', price: 'Rs. 300', category: ['all', 'special'], img: 'https://www.cottagedelight.co.uk/wp-content/uploads/2020/06/Milkshakes-6-1-692x495.jpg' },
+  { name: 'Soft Drink', price: 'Rs. 180', category: ['all', 'special'], img: 'https://img.freepik.com/free-photo/colorful-soda-drinks-macro-shot_53876-18225.jpg' },
+  { name: 'Hot Coffee', price: 'Rs. 100', category: ['all', 'coffee'], img: 'https://www.foodandwine.com/thmb/caSwJgpyeZToXtzjQi-cCAXwThw=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Drinking-very-hot-coffee-or-tea-puts-you-at-risk-for-certain-cancers-FT-BLOG0825-59b9161a1cca419eb2ac62893310cb34.jpg' },
+  { name: 'Milk Tea', price: 'Rs. 150', category: ['all', 'tea'], img: 'https://recipe52.com/wp-content/uploads/2022/11/ginger-milk-tea_1.jpg' }
+];
+
+function renderCards(data, container, filter) {
+  container.innerHTML = '';
+  const filtered = data.filter(item => item.category.includes(filter));
+
+  filtered.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <img src="${item.img}">
+      <div class="card-body">
+        <h3>${item.name}</h3>
+        <div class="price">${item.price}</div>
+        <button class="order-btn">Order Now</button>
+      </div>
+    `;
+    card.querySelector('.order-btn').addEventListener('click', () => {
+      alert('Order placed for ' + item.name + '!');
+    });
+    container.appendChild(card);
+    observer.observe(card);
+  });
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+    else entry.target.classList.remove('visible');
+  });
+}, { threshold: 0.2 });
+
+const dessertTabs = document.querySelectorAll('#dessert-tabs span');
+const dessertCards = document.getElementById('dessert-cards');
+dessertTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    dessertTabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    renderCards(desserts, dessertCards, tab.dataset.filter);
+  });
+});
+renderCards(desserts, dessertCards, 'all');
+
+const beverageTabs = document.querySelectorAll('#beverage-tabs span');
+const beverageCards = document.getElementById('beverage-cards');
+beverageTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    beverageTabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    renderCards(beverages, beverageCards, tab.dataset.filter);
+  });
+});
+renderCards(beverages, beverageCards, 'all');
+</script>
+
+</body>
+</html>

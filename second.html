@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Main Food Items</title>
+
+<style>
+  body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(to bottom, #f5e9d7, #fff5e6);
+    color: #3a2c24;
+    margin: 0;
+    padding: 20px 0;  
+  }
+
+  h1 {
+    font-weight: 900;
+    font-size: 2.4rem;
+    margin-bottom: 15px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    background-color: #f0e0d4;
+    display: inline-block;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  p.description {
+    font-size: 1rem;
+    color: #70543e;
+    text-align: center;
+    max-width: 800px;
+    margin: 10px auto 25px;
+  }
+
+  .section {
+    margin: 40px auto;   
+    padding: 30px 20px; 
+    max-width: 1200px;
+    background: #fff8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    text-align: center;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .tabs span {
+    color: #704f33;
+    font-size: 1.1rem;
+    padding: 6px 12px;
+    border-bottom: 2px solid transparent;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+  }
+
+  .tabs span.active,
+  .tabs span:hover {
+    border-bottom: 2px solid #3a2c24;
+    color: #3a2c24;
+    background-color: #f5e0c9;
+  }
+
+  .card-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .card {
+    background: #f5e9d7;
+    width: 250px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .card.visible {
+    animation: cardFade 0.7s ease forwards;
+  }
+
+  @keyframes cardFade {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+  }
+
+  .card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-bottom: 1px solid #e0d4c1;
+  }
+
+  .card-body {
+    padding: 18px;
+    text-align: center;
+  }
+
+  .card h3 {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #3a2c24;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.05);
+  }
+
+  .price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #d77548;
+    margin-bottom: 12px;
+  }
+
+  .order-btn {
+    background: #d77548;
+    color: #fff;
+    padding: 10px;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+  }
+
+  .order-btn:hover {
+    background: #c3652d;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="section">
+
+  <h1>Main Food Items</h1>
+
+  <p class="description">
+    Explore our delicious Sri Lankan and international meals categorized for your convenience!
+  </p>
+
+  <div class="tabs">
+    <span class="active" data-filter="all">All</span>
+    <span data-filter="rice">Rice Dishes</span>
+    <span data-filter="kottu">Kottu</span>
+    <span data-filter="noodlespasta">Noodles & Pasta</span>
+    <span data-filter="special">Sri Lankan Specials</span>
+  </div>
+
+  <div class="card-container" id="cards"></div>
+
+</div>
+
+<script>
+  const items = [
+    { name: 'Biryani', price: 'Rs. 1500', category: ['all', 'rice'], img: 'https://images.pexels.com/photos/30748997/pexels-photo-30748997.jpeg' },
+    { name: 'Chicken Kottu', price: 'Rs. 1550', category: ['all', 'kottu'], img: 'https://www.maggi.lk/sites/default/files/styles/home_stage_944_531/public/srh_recipes/de0a5945fe8e322a4d7711389c7a4830.jpg' },
+    { name: 'Vegetable Kottu', price: 'Rs. 1200', category: ['all', 'kottu'], img: 'https://cdn.tasteatlas.com/Images/Dishes/c9a5549b2b374862b453f3fb45ff7858.jpg?w=600' },
+    { name: 'Noodles', price: 'Rs. 400', category: ['all', 'noodlespasta'], img: 'https://images.pexels.com/photos/2664216/pexels-photo-2664216.jpeg' },
+    { name: 'Pasta', price: 'Rs. 350', category: ['all', 'noodlespasta'], img: 'https://images.pexels.com/photos/1527603/pexels-photo-1527603.jpeg' },
+    { name: 'Hoppers', price: 'Rs. 30', category: ['all', 'special'], img: 'https://i0.wp.com/www.lavenderandlovage.com/wp-content/uploads/2016/05/Sri-Lankan-Egg-Hoppers-for-Breakfast.jpg?fit=1200%2C901&ssl=1' },
+    { name: 'String Hoppers', price: 'Rs. 20', category: ['all', 'special'], img: 'https://i.ytimg.com/vi/r-rlbFySmcw/hq720.jpg' },
+    { name: 'Roti', price: 'Rs. 50', category: ['all', 'special'], img: 'https://img.freepik.com/free-photo/indian-tasty-roti-composition_23-2149073357.jpg' }
+  ];
+
+  const cardsContainer = document.getElementById('cards');
+  const tabs = document.querySelectorAll('.tabs span');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      } else {
+        entry.target.classList.remove('visible');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  function renderCards(filter) {
+    cardsContainer.innerHTML = '';
+    const filteredItems = items.filter(item => item.category.includes(filter));
+
+    filteredItems.forEach((item, index) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.animationDelay = `${(index + 1) * 0.1}s`;
+
+      card.innerHTML = `
+        <img src="${item.img}" alt="${item.name}">
+        <div class="card-body">
+          <h3>${item.name}</h3>
+          <div class="price">${item.price}</div>
+          <button class="order-btn" onclick="alert('Order placed for ${item.name}!')">Order Now</button>
+        </div>
+      `;
+
+      cardsContainer.appendChild(card);
+      observer.observe(card);
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderCards(tab.getAttribute('data-filter'));
+    });
+  });
+
+  renderCards('all');
+</script>
+
+</body>
+</html>
